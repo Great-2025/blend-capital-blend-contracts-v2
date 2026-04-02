@@ -1,0 +1,33 @@
+{
+  "name": "blend-protocol-smartcontracts",
+  "version": "1.0.0",
+  "description": "Blend Protocol Smart Contracts - Soroban contracts for Stellar blockchain",
+  "main": "index.js",
+  "scripts": {
+    "build": "cargo build --release --target wasm32-unknown-unknown",
+    "test": "cargo test",
+    "deploy:testnet": "soroban contract deploy --wasm target/wasm32-unknown-unknown/release/blend_protocol_stellar.wasm --source-account YOUR_TESTNET_ACCOUNT --network testnet",
+    "deploy:mainnet": "soroban contract deploy --wasm target/wasm32-unknown-unknown/release/blend_protocol_stellar.wasm --source-account YOUR_MAINNET_ACCOUNT --network mainnet",
+    "optimize": "wasm-opt target/wasm32-unknown-unknown/release/blend_protocol_stellar.wasm -Oz -o target/wasm32-unknown-unknown/release/blend_protocol_stellar_optimized.wasm",
+    "size": "wc -c target/wasm32-unknown-unknown/release/blend_protocol_stellar.wasm"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "defi",
+    "lending",
+    "blockchain",
+    "smart-contracts",
+    "rust",
+    "blend-protocol"
+  ],
+  "author": "Blend Protocol Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Great-2025/blend-capital-blend-contracts-v2.git"
+  },
+  "devDependencies": {
+    "wasm-opt": "^1.0.0"
+  }
+}
